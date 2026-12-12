@@ -1,0 +1,34 @@
+{
+ "schema": 2,
+ "student": "NE6141026",
+ "email": "gina910422@gmail.com",
+ "head": "c7c1d3f82400be2359b27d75dea81ae5904b1cd4",
+ "base": "2e06e4ccc8016f786fae619ada848e8b1032bb2c",
+ "upstream": "cac8a96ce4a35c8754f85b6d3858fe428bfb78c3",
+ "files": [
+  "2-rv32im/src/main/scala/mycpu/rv32im/Decode.scala",
+  "2-rv32im/src/main/scala/mycpu/rv32im/Divider.scala",
+  "2-rv32im/src/main/scala/mycpu/rv32im/Execute.scala",
+  "2-rv32im/src/main/scala/mycpu/rv32im/Multiplier.scala"
+ ],
+ "change_sha256": "0eb302cda83944722974e7e696327971d38ed7d2c5d4761e6b8d8408204e1437",
+ "questions": [
+  {
+   "file": "2-rv32im/src/main/scala/mycpu/rv32im/Divider.scala",
+   "line": 179,
+   "exercise": "2.3",
+   "quote": "      when(!commit_phase) {",
+   "prompt": "What does this line decide, and in which clock cycle does its value matter? Name a signal that reads it.",
+   "answer": "This line decides which phase of the two-cycle division iteration is executed.\n\nWhen commit_phase is false, the divider calculates and savesthe trial results in the first cycle.\nWhen it is true, thedivider uses the saved results in the second cycle.\n\nFor example, trial_fits is updated only when commit_phase is false."
+  },
+  {
+   "file": "2-rv32im/src/main/scala/mycpu/rv32im/Multiplier.scala",
+   "line": 50,
+   "exercise": "2.2",
+   "quote": "  io.result := Mux(io.op === MulOp.Mul, product(31, 0), product(63, 32))",
+   "prompt": "What does this line decide, and in which clock cycle does its value matter? Name a signal that reads it.",
+   "answer": "This line selects the low 32 bits of the product for MUL and the high 32 bits for MULH, MULHSU and MULHU.\n\nSince the multiplier is combinational, the result is available in the same clock cycle as the instruction executes.\n\nThe io.result signal in Execute.scala reads this result when rd_source is ResultSource.Mul."
+  }
+ ],
+ "answered_at": "2026-12-12T14:30:46+0800"
+}
