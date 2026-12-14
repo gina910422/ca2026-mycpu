@@ -118,8 +118,8 @@ class MemoryAccess extends Module {
     2.U -> "hFFFFFFFF".U(32.W)
   ))
 
-  io.access         := io.enable && !io.misaligned && (io.load || io.store)
-  io.dmem.req.valid := io.access
+  io.access         := !io.misaligned && (io.load || io.store)
+  io.dmem.req.valid := io.enable && io.access
   io.done           := !io.access || io.dmem.resp.valid
   io.access_data    := raw_data & mask
 }
