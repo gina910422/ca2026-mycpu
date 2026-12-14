@@ -1,0 +1,35 @@
+{
+ "schema": 2,
+ "student": "NE6141026",
+ "email": "gina910422@gmail.com",
+ "head": "70defc67891ce0b34ced38da0a7abeb6e8643ba5",
+ "base": "61b0956d3955f245cd72fbddbcbdb24ce5e218e5",
+ "upstream": "cac8a96ce4a35c8754f85b6d3858fe428bfb78c3",
+ "files": [
+  "1-single-cycle/src/main/scala/mycpu/singlecycle/MemoryAccess.scala",
+  "4-pipeline/src/main/scala/mycpu/pipeline/CPU.scala",
+  "4-pipeline/src/main/scala/mycpu/pipeline/Fetch.scala",
+  "4-pipeline/src/main/scala/mycpu/pipeline/Hazard.scala",
+  "4-pipeline/src/main/scala/mycpu/pipeline/Stage.scala"
+ ],
+ "change_sha256": "ca33e9dd0d0aa392a659a935cfcbc55097e9ac7f3a0fc262c1504f88e7fef080",
+ "questions": [
+  {
+   "file": "4-pipeline/src/main/scala/mycpu/pipeline/Hazard.scala",
+   "line": 87,
+   "exercise": "4.2",
+   "quote": "  io.stall := io.id.valid && (variant match {",
+   "prompt": "Give one input for which this line matters and the value it produces then. Which test or program of the task fails if the line is wrong, and how?",
+   "answer": "For example, when io.id.valid is false, there is no valid instruction in ID, so io.stall should be false.\n\nIf we remove the io.id.valid condition, it may cause unnecessary stalls and reduce pipeline efficiency.\n\nHazardSpec checks the expected number of stall cycles. An incorrect stall condition could cause the actual stall count to differ from the expected count."
+  },
+  {
+   "file": "1-single-cycle/src/main/scala/mycpu/singlecycle/MemoryAccess.scala",
+   "line": 121,
+   "exercise": "1.6",
+   "quote": "  io.access         := !io.misaligned && (io.load || io.store)",
+   "prompt": "Give one input for which this line matters and the value it produces then. Which test or program of the task fails if the line is wrong, and how?",
+   "answer": "When io.load is true and io.misaligned is false, io.access is true even if io.enable is false.\n\nIf we add io.enable to this condition, the CPU may think the memory access is done before the data comes back.\n\nPipeProbesSpec failed because the program did not finish within 100000 cycles."
+  }
+ ],
+ "answered_at": "2026-12-14T14:44:58+0800"
+}
