@@ -1,0 +1,35 @@
+{
+ "schema": 2,
+ "student": "NE6141026",
+ "email": "gina910422@gmail.com",
+ "head": "adf37b4c83d7fcd1b3a15a1cc54b2db8ef9e0264",
+ "base": "70defc67891ce0b34ced38da0a7abeb6e8643ba5",
+ "upstream": "f6c3ecaace1e825b2f5c93c25f03b35ae5e1f594",
+ "files": [
+  "5-soc/src/main/scala/mycpu/soc/Axi4LiteChecker.scala",
+  "5-soc/src/main/scala/mycpu/soc/Axi4LiteMaster.scala",
+  "5-soc/src/main/scala/mycpu/soc/Axi4LiteSlave.scala",
+  "5-soc/src/main/scala/mycpu/soc/Axi4LiteXbar.scala",
+  "5-soc/src/main/scala/mycpu/soc/Vga.scala"
+ ],
+ "change_sha256": "2790b2c0c657e0ba2f03bfc227e5a027d49ec8495788ac1bf43138a8c96a7569",
+ "questions": [
+  {
+   "file": "5-soc/src/main/scala/mycpu/soc/Axi4LiteSlave.scala",
+   "line": 68,
+   "exercise": "5.4",
+   "quote": "      kept := io.data",
+   "prompt": "Why is it written this way and not in a similar way (another operator, width, condition or order)? What would go wrong with the other one?",
+   "answer": "Because io.data is only valid when fresh is true.\nIf the master is not ready to receive it, the slave needs to save the original data. Otherwise, RDATA may be wrong in later cycles."
+  },
+  {
+   "file": "5-soc/src/main/scala/mycpu/soc/Axi4LiteXbar.scala",
+   "line": 125,
+   "exercise": "5.3",
+   "quote": "  io.master.w.ready  := w_open && w_known && (w_lost || Mux1H(w_hit, io.slaves.map(_.w.ready)))",
+   "prompt": "What does this line decide, and in which clock cycle does its value matter? Name a signal that reads it.",
+   "answer": "It decides whether the master can send write data to the crossbar.\nIt matters when io.master.w.valid is true.\nio.master.w.fire uses this signal to check whether the data transfer is successful."
+  }
+ ],
+ "answered_at": "2026-12-15T14:36:08+0800"
+}
