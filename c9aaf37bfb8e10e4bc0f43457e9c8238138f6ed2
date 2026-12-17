@@ -1,0 +1,35 @@
+{
+ "schema": 2,
+ "student": "NE6141026",
+ "email": "gina910422@gmail.com",
+ "head": "c9aaf37bfb8e10e4bc0f43457e9c8238138f6ed2",
+ "base": "7207f309554c47c2e52921a8c9397788a8fcc29a",
+ "upstream": "f6c3ecaace1e825b2f5c93c25f03b35ae5e1f594",
+ "files": [
+  "5-soc/src/main/scala/mycpu/soc/Vga.scala",
+  "software/programs/quiz-arith/routines.S",
+  "software/programs/quiz-enc/routines.S",
+  "software/programs/quiz-nn/routines.S",
+  "software/programs/quiz-sine/routines.S"
+ ],
+ "change_sha256": "362592a6e216722c43452c5c9424dceb90fd7e52a9116be09acc0ba4836a2bf2",
+ "questions": [
+  {
+   "file": "software/programs/quiz-sine/routines.S",
+   "line": 36,
+   "exercise": null,
+   "quote": "    andi    t0, a0, 0x400",
+   "prompt": "What is this instruction for in your routine, and what would one call cost (more or fewer cycles, and why) without it?",
+   "answer": "The andi instruction extracts bit 10 to determine whether the angle needs folding. It controls the following conditional branch.\nRemoving it saves one instruction and one cycle on the single-cycle core, but makes the branch depend on the previous value of t0, which may produce an incorrect result."
+  },
+  {
+   "file": "software/programs/quiz-enc/routines.S",
+   "line": 32,
+   "exercise": null,
+   "quote": "    slli    a1, a1, 15",
+   "prompt": "What is this instruction for in your routine, and what would one call cost (more or fewer cycles, and why) without it?",
+   "answer": "In an S-type instruction, rs1 occupies bits 19-15. Therefore, we shift the rs1 register index left by 15 bits to place it in the correct field.\n\nRemoving this instruction saves one instruction and one cycle on the single-cycle core, but generally produces an incorrect instruction encoding."
+  }
+ ],
+ "answered_at": "2026-12-17T14:05:53+0800"
+}
