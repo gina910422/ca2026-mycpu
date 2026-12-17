@@ -13,43 +13,130 @@
     .globl quiz_mulu
     .type quiz_mulu, @function
 quiz_mulu:                      # a0 = a * b modulo 2^32, a = a0, b = a1
-    li      a0, 0
+    li      t0, 0
+quiz_mulu_loop:
+    beq     a1, x0, quiz_mulu_finish
+    andi    t1, a1, 1
+
+    beq     t1, x0, quiz_mulu_loop_next
+    add     t0, t0, a0
+quiz_mulu_loop_next:
+    slli    a0, a0, 1
+    srli    a1, a1, 1
+
+    j       quiz_mulu_loop
+quiz_mulu_finish:
+    mv      a0, t0
     ret
     .size quiz_mulu, .-quiz_mulu
 
     .globl quiz_qmul15
     .type quiz_qmul15, @function
 quiz_qmul15:                    # a0 = a * b in Q15, rounded, a tie away from zero
-    li      a0, 0
+    addi    sp, sp, -16
+    sw      ra, 0(sp)
+    jal     ra, quiz_mulu
+    lw      ra, 0(sp)
+    addi    sp, sp, 16
+
+    li      t0, 16384
+    blt     a0, x0, quiz_qmul15_negative
+    add     a0, a0, t0
+    srli    a0, a0, 15
+    ret
+quiz_qmul15_negative:
+    sub     a0, x0, a0
+    add     a0, a0, t0
+    srli    a0, a0, 15
+    sub     a0, x0, a0
     ret
     .size quiz_qmul15, .-quiz_qmul15
 
     .globl quiz_udivmod
     .type quiz_udivmod, @function
 quiz_udivmod:                   # a0 = n / d, a1 = n % d (unsigned, d != 0)
-    li      a0, 0
-    li      a1, 0
+    li      t0, 0   # Quotient
+    li      t1, 0   # remainder
+    li      t2, 32  # counter
+quiz_udivmod_loop:
+    beq     t2, x0, quiz_udivmod_finish
+    srli    t3, a0, 31
+    slli    t1, t1, 1
+    or      t1, t1, t3
+
+    slli    t0, t0, 1
+    bltu    t1, a1, quiz_udivmod_next_loop
+    ori     t0, t0, 1
+    sub     t1, t1, a1
+quiz_udivmod_next_loop:
+    slli    a0, a0, 1
+    addi    t2, t2, -1
+    j       quiz_udivmod_loop
+quiz_udivmod_finish:
+    mv      a0, t0
+    mv      a1, t1
     ret
     .size quiz_udivmod, .-quiz_udivmod
 
     .globl quiz_isqrt
     .type quiz_isqrt, @function
 quiz_isqrt:                     # a0 = floor(sqrt(x)), a1 = x - a0 * a0
-    li      a0, 0
-    li      a1, 0
+    li      t0, 0   # root
+    li      t1, 0   # remainder
+    li      t2, 16  # counter
+quiz_isqrt_loop:
+    beq     t2, x0, quiz_isqrt_finish
+    srli    t3, a0, 30
+    slli    t1, t1, 2
+    or      t1, t1, t3
+
+    slli    t3, t0, 2
+    addi    t3, t3, 1
+    slli    t0, t0, 1
+    bltu    t1, t3, quiz_isqrt_next_loop
+    ori     t0, t0, 1
+    sub     t1, t1, t3
+quiz_isqrt_next_loop:
+    slli    a0, a0, 2
+    addi    t2, t2, -1
+    j       quiz_isqrt_loop
+quiz_isqrt_finish:
+    mv      a0, t0
+    mv      a1, t1
     ret
     .size quiz_isqrt, .-quiz_isqrt
 
     .globl quiz_smin
     .type quiz_smin, @function
 quiz_smin:                      # a0 = the smaller of a0 and a1 (signed)
-    li      a0, 0
+    slt     t0, a0, a1
+    sub     t0, x0, t0
+    xori    t1, t0, -1
+    and     a0, a0, t0
+    and     a1, a1, t1
+    or      a0, a0, a1
     ret
     .size quiz_smin, .-quiz_smin
 
     .globl quiz_clz5
     .type quiz_clz5, @function
 quiz_clz5:                      # a0 = the leading zeros of a0 (a0 != 0)
-    li      a0, 0
+    li      t0, 0   # counter
+    li      t1, 16
+    li      t2, 32
+quiz_clz5_loop:
+    beq     t1, x0, quiz_clz5_finish
+
+    sub     t3, t2, t1
+    srl     t4, a0, t3
+
+    bne     t4, x0, quiz_clz5_next_loop
+    add     t0, t0, t1
+    sll     a0, a0, t1
+quiz_clz5_next_loop:
+    srli    t1, t1, 1
+    j       quiz_clz5_loop
+quiz_clz5_finish:
+    mv      a0, t0
     ret
     .size quiz_clz5, .-quiz_clz5
