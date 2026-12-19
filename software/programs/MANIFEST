@@ -46,3 +46,6 @@ quiz-nn    user     T1
 quiz-enc   user     T1
 myirq privileged T3
 myperf privileged T3
+myhazard user T4
+myserial user T4
+mystore user T5
