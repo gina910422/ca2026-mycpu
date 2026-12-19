@@ -9,7 +9,11 @@ int main(void)
         "addi t0, t0, -1\n"
         "nop\n"
         "nop\n"
+#if defined(MYCPU) && !defined(MYCPU_NO_ZICSR)
         "csrr a1, mhpmcounter3\n"
+#else
+        "addi a1, zero, 0\n"
+#endif
         "addi t1, a1, 0\n"
         "bnez t0, serial_loop\n"
         ".global serial_end\n"

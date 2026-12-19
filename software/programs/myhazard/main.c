@@ -11,7 +11,12 @@ int main(void)
         ".global hazard_loop\n"
         "hazard_loop:\n"
         "addi t0, t0, -1\n"
+#if defined(__riscv_mul) || defined(__riscv_m)
         "mul a1, t1, t1\n"
+#else
+        "slli a1, t1, 3\n"
+        "sub a1, a1, t1\n"
+#endif
         "sw a1, 4(t2)\n"
         "nop\n"
         "nop\n"
